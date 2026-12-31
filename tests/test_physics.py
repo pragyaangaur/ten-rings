@@ -86,3 +86,20 @@ def test_independent_time_integrator():
     a = simulate(2000., sheets=(CORE, OCEAN), method="DOP853")
     b = simulate(2000., sheets=(CORE, OCEAN))
     assert a.delay == pytest.approx(b.delay, rel=1e-8)
+
+
+@pytest.mark.parametrize("induction_number", [1., 10., 100.])
+def test_volume_discretization(induction_number):
+    """Recover the complex response of a uniform solid sphere driven at 1/T."""
+    from rings.induction import slab
+
+    sigma = induction_number*TIME/(MU0*R**2)
+    k = np.sqrt(-1j*induction_number)
+    exact = 1 - 3/k**2 + 3/k/np.tan(k)
+    errors = []
+    for n in (32, 64, 128):
+        m = modes(slab(R, R, sigma, n, "test"), 1)
+        resp = (m.weights**2 @ (1j/(m.rate+1j)))[0]/(8*np.pi)
+        errors.append(abs(resp-exact))
+    assert errors[-1] < .0002
+    assert np.allclose(np.array(errors[:-1])/errors[1:], 4, rtol=.01)
