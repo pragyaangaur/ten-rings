@@ -122,7 +122,7 @@ def conductivity():
         ("Delay (s)", r"Joule heat ($10^{30}$ J)")):
         ax.set_title(title, fontsize=9.6, loc="left")
         for data, label, c, style in (("isolated", "Single sheet at R", BLUE, "-"),
-                                      ("enhanced", "Ionosphere over ocean and core", RED, "--")):
+                                      ("enhanced", "Upper sheet over\nocean and core", RED, "--")):
             rows = load("conductance", case=data)
             ax.semilogx(col(rows,"siemens"), col(rows,key)/norm, style, color=c, label=label)
         ax.set(xlabel=r"Conductance of varied sheet (S)", ylabel=ylabel, xlim=(.1,1e6))
@@ -130,7 +130,7 @@ def conductivity():
             ax.axvline(s, color=GREY, alpha=.6, lw=.8, ls=":")
     axes[0].set_ylim(-2,54)
     axes[1].set_ylim(-.7,21)
-    axes[0].legend(loc="center right", bbox_to_anchor=(1,.4), fontsize=7.7, frameon=True, edgecolor="none", framealpha=.95)
+    axes[0].legend(loc="lower right", bbox_to_anchor=(1,.06), fontsize=7.7, handlelength=1.5)
     save(fig,"conductance")
 
 

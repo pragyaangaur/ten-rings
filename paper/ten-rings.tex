@@ -1,0 +1,257 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.93in,headheight=14pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,xcolor}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\definecolor{ink}{HTML}{142F48}
+\definecolor{accent}{HTML}{076D63}
+\hypersetup{pdftitle={How much time can magnetic braking buy before two planets collide?}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi: #1}}
+\newcommand{\Bp}{B_{\mathrm p}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\vv}[1]{\mathbf{#1}}
+\newcommand{\E}{E_{\mathrm g}}
+\newcommand{\T}{T_{\mathrm g}}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\U}{\mathcal U}
+\newcommand{\fig}[3]{\begin{figure}[ht!]\centering\includegraphics[width=\linewidth]{figures/#1.pdf}\caption{#2}\label{#3}\end{figure}}
+\newcommand{\parthead}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2pt}
+\setlength{\intextsep}{10pt}
+\setlength{\abovecaptionskip}{6pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\small\color{accent} RESEARCH DRAFT \quad / \quad TEN RINGS}\par\vspace{6pt}
+{\LARGE\bfseries\color{ink} How much time can magnetic braking buy\\[3pt] before two planets collide?}\par
+\end{center}
+\begin{abstract}
+We couple the radial motion of two rigid Earth analogues to currents induced in concentric spherical conductors. A prescribed magnetic source moves with one body. For a centred axial dipole and an initially relaxed target, we show that a perfect sheet at the outermost conducting radius bounds the work removed on first approach. Starting four Earth radii apart at the mutual escape speed, a dipole with a polar field of $50\,\mu\mathrm{T}$ delays contact by at most $2.56\times10^{-14}$ s for conductors extending to 110 km altitude. A one-minute delay requires a polar field of $2.25$ kT in our reference model. Placing a large loop on the facing hemisphere reduces the required moment by a factor of 6.3, yet the applied field at the nearest target pole still reaches $2.56$ kT. Less than 2\% of the mechanical energy removed has become heat at contact in either minute-delay case. Most remains in the induced field.
+\end{abstract}
+
+\section{From a falling magnet to a planetary encounter}
+A magnet falls slowly through a copper pipe because the changing flux drives currents whose field opposes the motion \cite{pipe}. A proposed reading of a scene in \emph{Avengers: Doomsday} asks whether Shang-Chi's rings could drive a similar brake during a collision between two Earths.\footnote{We choose all physical parameters independently of the film.} We ask how long this would postpone first contact. A free ring can recoil, so we give the proposal a favourable mechanical condition. The source transfers its entire reaction force to one planet, while currents in the other planet act on its full mass.
+
+\fig{geometry}{Meridional sections at equal magnetic moment. Blue contours show the applied poloidal flux before induction. The two orange dots in (b) mark opposite cuts through one loop. The shaded inner disc marks the conducting core.}{fig:geometry}
+
+Planetary induction already has a substantial literature. Previous work connects Ohmic heating to orbital decay \cite{bk19}, treats induction in spherical shells \cite{chyba}, and includes magnetic forces in orbital dynamics \cite{bk22}. Here we retain the spatial variation across the target and follow the current history through a single close approach. This lets us measure how much orbital energy remains in the induced field at contact or first reversal.
+
+\clearpage
+\section{Coupled equations}
+Both spheres have mass $M=5.97217\times10^{24}$ kg and radius $R=6\,371\,008.4$ m \cite{jpl}. Their centres are separated by $Rx$. The reduced mass is $M/2$, so the relative acceleration from gravity alone is $-2GM/(Rx)^2$. We use the units
+\begin{equation}
+ \T=\sqrt{R^3/(2GM)},\qquad \E=GM^2/R,\qquad
+ B_*=\sqrt{\mu_0\E/R^3}.
+\end{equation}
+With $G=6.67430\times10^{-11}$ in SI units and $\mu_0\simeq4\pi\times10^{-7}$ H/m, these are $569.55$ s, $3.7365\times10^{32}$ J and $1347.48$ T, respectively. Dots denote derivatives with respect to $s=t/\T$. Write $u=\dot x$ and stop on the first inward crossing of $x=2$ or the first change from $u<0$ to $u>0$. We define delay only for a contact trajectory, relative to the gravity-only orbit with the same initial data.
+
+\parthead{Source.} Let $\Bp=\mu_0 m/(2\pi R^3)$ for magnetic moment $m$. This equals the surface polar field of a centred dipole. For a loop it labels the far-field moment. For dimensionless loop radius $b$ and axial offset $h$ towards the target, put $D^2=(x-h)^2+b^2$. In target-centred coordinates with polar axis towards the source and radius $r$ in units of $R$, write
+\begin{equation}
+ \frac{A_\phi}{\Bp R}=\sum_{\ell\ge1}c_\ell(x)\,r^\ell Y_\ell(\theta),\quad
+ Y_\ell=\sin\theta\,P_\ell'(\cos\theta),\quad
+ c_\ell=\frac{C_{\ell-1}^{(3/2)}((x-h)/D)}{\ell(\ell+1)D^{\ell+2}}.
+ \label{eq:source}
+\end{equation}
+Expanding the axial field $[(x-h-z)^2+b^2]^{-3/2}$ in powers of $z$ gives the Gegenbauer coefficients in (\ref{eq:source}), since each term of the axial field is $\ell(\ell+1)c_\ell z^{\ell-1}$. Thus $c_\ell'=-(\ell+2)c_{\ell+1}$, where the prime is a separation derivative. For $b=h=0$, $c_\ell=1/(2x^{\ell+2})$. The facing loop has $b=1/2$ and $h=\sqrt{3}/2$, so its wire lies on the source surface. Both expansions converge for all target layers through contact.
+
+\parthead{Target.} Light crosses one Earth radius in 0.021 s, much faster than the imposed changes. We neglect displacement current and use permeability $\mu_0$. Each spherical sheet $i$ has radius $r_i$ and scalar conductance $\Sigma_i$ in siemens. Its azimuthal current per length is $(\Bp/\mu_0)\sum_\ell k_{\ell i}Y_\ell$. These closed currents have zero surface divergence. In the target frame the flux change includes the translation of the source. For each degree, the vector potential of sheet $j$ at $r_i$, per unit $k_{\ell j}$ in the same units as (\ref{eq:source}), is
+\begin{equation}
+ L_{ij}=\frac{r_j}{2\ell+1}
+ \begin{cases}
+ (r_i/r_j)^\ell,&r_i\le r_j,\\
+ (r_j/r_i)^{\ell+1},&r_i>r_j .
+ \end{cases}
+\end{equation}
+The regular and decaying harmonics match continuously at the sheet, where the tangential magnetic field jumps by the sheet current times $\mu_0$. Faraday's law and the sheet Ohm law then give
+\begin{equation}
+ \sum_j L_{ij}\dot k_{\ell j}+
+ \frac{\T}{\mu_0 R\Sigma_i}k_{\ell i}=-r_i^\ell c_\ell'(x)u.
+ \label{eq:sheet}
+\end{equation}
+The upper sheet represents one possible passive role for Magneto. Redirecting current is approximated by increasing its scalar conductance. A closed global ocean gives the salt water associated with Namor an uninterrupted current path. The calculation grants both layers full coupling to the receiving planet and does not model the motion of a water vortex.
+
+All currents start at zero. A perfect sheet conserves its initial flux, including the field already present at the start. Section~\ref{sec:ramp} changes this initial condition.
+
+\clearpage
+\section{Energy accounting and a bound on braking}
+The angular norm is $\int Y_\ell^2\,\dd\Omega=4\pi\ell(\ell+1)/(2\ell+1)$. Multiplying (\ref{eq:sheet}) by this norm and $r_i^2$ gives a symmetric inductance matrix. Define
+\begin{align}
+ S_i&=\frac{\sqrt{4\pi\ell(\ell+1)}\,r_i^{3/2}}{2\ell+1},&
+ C_{ij}&=\left(\frac{\min(r_i,r_j)}{\max(r_i,r_j)}\right)^{\ell+1/2},\\
+ d_i&=\frac{(2\ell+1)\T}{\mu_0 R r_i\Sigma_i},&
+ p_i&=\sqrt{4\pi\ell(\ell+1)}\,r_i^{\ell+1/2}.
+\end{align}
+The symmetric inductance is $SCS$ for diagonal $S$. Let $V$ solve $\mathrm{diag}(d_i)V=CV\Lambda$, with $V^\mathrm{T}CV=I$. The positive field energy for distinct sheets makes $C$ positive definite, and every decay rate $\lambda_j$ is nonnegative. Set $S\vv k_\ell=V\vv z_\ell$ and $\vv g_\ell=V^\mathrm{T}\vv p\,c_\ell$. Stacking degrees, with $\gamma=(\Bp/B_*)^2$, gives
+\begin{equation}
+ \dot{\vv z}=-\Lambda\vv z-u\vv g',\qquad
+ \dot u=-x^{-2}+\gamma\vv z^\mathrm{T}\vv g',\qquad
+ \dot\Q=\vv z^\mathrm{T}\Lambda\vv z .
+ \label{eq:motion}
+\end{equation}
+The magnetic force is the separation derivative of the mutual coupling at fixed instantaneous currents. The same derivative drives induction. With $\U=\vv z^\mathrm{T}\vv z/2$, multiplication by the velocities and currents gives
+\begin{equation}
+ \frac{u^2}{2}-\frac1x+\gamma(\U+\Q)=
+ \frac{u_0^2}{2}-\frac1{x_0}.
+ \label{eq:energy}
+\end{equation}
+Thus $\gamma\E\U$ is induced self-field energy and $\gamma\E\Q$ is Joule heat. The power supply maintaining the fixed source current exchanges the change in mutual energy. Indeed, the mutual energy in units of $\gamma\E$ is $\vv z^\mathrm{T}\vv g$. For constant source current its time derivative is the power required to oppose the back electromotive force in the source, in corresponding units. Equation~(\ref{eq:energy}) is a reduced balance and excludes the cost of creating the source.
+
+\parthead{Perfect-sheet bound.} Consider any finite set of these sheets, with outer radius $a$, and a centred dipole on first approach. Write $g_j=w_j c_\ell$ within each degree. Since $c_\ell$ grows monotonically as $x$ falls, the initially relaxed solution satisfies
+\begin{equation}
+ z_j(s)=-w_j\int_0^s e^{-\lambda_j(s-v)}\dot c_\ell(v)\,\dd v,\qquad
+ |z_j|\le |w_j|\,[c_\ell(x)-c_\ell(x_0)].
+\end{equation}
+Every term $z_j w_j c_\ell'$ is nonnegative. Also $\vv p=p_a C\vv e_a$ for the outer sheet, so $\sum_jw_j^2=\vv p^\mathrm{T} C^{-1}\vv p=p_a^2$. Removing exponential decay therefore bounds the outward force at every separation by that of a single perfect sheet at $a$. Integrating the force and summing the series gives
+\begin{align}
+ \U+\Q&\le \tfrac12\sum_{\ell\ge1}4\pi\ell(\ell+1)a^{2\ell+1}
+                 [c_\ell(x)-c_\ell(x_0)]^2 \notag\\
+ &=\pi a^3\big[(x^2-a^2)^{-3}-2(xx_0-a^2)^{-3}+(x_0^2-a^2)^{-3}\big]
+ \equiv H_a(x).
+ \label{eq:bound}
+\end{align}
+The perfect sheet attains equality. The positive series also increases with $a$, so the same bound holds for layers confined strictly inside $a$. Whenever it reaches contact with nonzero speed, (\ref{eq:energy}) bounds the delay for every such stack by its delay. A finite loop can change the sign of individual driving derivatives. This proof covers the centred dipole only.
+
+\clearpage
+\section{How large a field buys a minute?}
+For the reference run we start at $x_0=4$ with $u_0=-\sqrt{2/x_0}$, the parabolic speed for the relative coordinate. This choice fixes the initial velocity without prescribing any earlier current history. With gravity alone, the remaining time is $\T\sqrt{2}(x_0^{3/2}-2^{3/2})/3=1388.50$ s and the contact speed is $11.186$ km/s. Both bodies move in the centre-of-mass frame.
+
+The receiving planet has a perfect boundary at 3480 km radius, a global conducting ocean at $R$ and a sheet at 110 km altitude. We use $3.31$ S/m for the ocean \cite{tyler} and a rounded depth of 3700 m \cite{depth}, giving $\Sigma_{\rm o}=12\,247$ S. We assign the upper sheet 10 S as a test value for height-integrated horizontal conductance \cite{ridley}. Other gaps are insulating. Section~\ref{sec:layers} tests how these choices affect the answer.
+
+\fig{dynamics}{The horizontal axis in (a) is logarithmic. Dots mark the 60 s solutions and the last sampled contact just below each reversal threshold. Panel (b) shows centred sources only. Time advances to the right as the gap shrinks. The 4000 T run turns with a gap of $0.145R$.}{fig:motion}
+
+\begin{table}[ht!]\centering
+\caption{The last two columns give speed and heat for a one-minute delay. $B_{\rm turn}$ locates the transition between contact and reversal. All field columns use $\Bp$.}
+\label{tab:main}\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Source & $B_{1\,{\rm s}}$ (T) & $B_{60\,{\rm s}}$ (T) & $B_{\rm turn}$ (T) & Speed (km/s) & Heat (J)\\\midrule
+Centred dipole &327.1&2245.8&3055.5&7.58&$1.79\times10^{30}$\\
+Facing loop &55.7&355.2&411.1&5.62&$2.56\times10^{30}$\\\bottomrule
+\end{tabular}
+\end{table}
+
+At $50\,\mu$T, a representative terrestrial field scale \cite{noaa}, the centred source buys $2.33\times10^{-14}$ s and the loop at equal moment buys $8.01\times10^{-13}$ s. The first number describes a numerical thought experiment with only one imposed magnetic source. Real terrestrial fields would introduce other interactions.
+
+The uppermost radius gives $a=1.01727$. Even a perfect layer there buys only $2.56\times10^{-14}$ s at $50\,\mu$T for the dipole. Its one-minute threshold is $2139$ T. In a parabolic approach $xH_a(x)$ increases as $x$ decreases, since each term of the sum is proportional to $x^{-(2\ell+3)}[1-(x/x_0)^{\ell+2}]^2$. Thus the perfect sheet first grazes contact at $\Bp=B_*/\sqrt{2H_a(2)}=2896$ T. These lower limits on required field apply even if passive conductances can be freely chosen within that radius.
+
+\clearpage
+\section{Where the current flows}\label{sec:layers}
+The single-sheet decay time is $\tau_\ell=\mu_0 Rr_i\Sigma_i/(2\ell+1)$. For degree one it is $27.1$ s in the upper sheet and $3.27\times10^4$ s in the ocean. The ocean therefore retains much of the flux history over a 23-minute encounter. For a core conductivity of $1.1\times10^6$ S/m \cite{pozzo}, the magnetic diffusion length $\sqrt{t/(\mu_0\sigma)}$ in 1388 s is about 32 m. This motivates the perfect boundary for changes over the encounter. It omits dissipation in the core.
+
+\begin{table}[ht!]\centering
+\caption{Removing layers at fixed $\Bp=2000$ T for a centred dipole. Energies are evaluated at contact. Each row is a separate coupled trajectory.}
+\label{tab:layers}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Receiving layers & Delay (s) & Self-field energy ($10^{30}$ J) & Heat ($10^{30}$ J)\\\midrule
+Perfect core alone &3.594&6.573&0\\
+Upper sheet alone &2.282&0.327&4.543\\
+Ocean alone &44.653&78.834&1.325\\
+Core and upper sheet &5.502&6.814&3.836\\
+Core and ocean &44.653&78.838&1.322\\
+All reference layers &44.681&78.851&1.355\\
+Perfect sheet at $R$ &45.469&81.465&0\\
+Perfect sheet at $R+110$ km &50.402&89.119&0\\\bottomrule
+\end{tabular}
+\end{table}
+
+Adding a 10 S upper sheet to the core and ocean gains $0.028$ s. Raising it to $1000$ S gives a total of $46.52$ s. In isolation, the core and upper layer each give seconds of delay. Their responses change when the ocean is present because all layers link the same evolving flux. With the ocean already shielding the interior, adding the perfect core to the ocean and upper sheet changes the delay by only $0.00069$ s.
+
+\fig{conductance}{Each curve varies one sheet over 57 conductances at $\Bp=2000$ T. Solid lines use a lone sheet at the planetary surface. Dashed lines vary the upper sheet over a fixed ocean and core. Vertical lines locate the two reference conductances.}{fig:conductance}
+
+The isolated sheet dissipates the most energy on our grid near $178$ S. Weak currents limit heating at small conductance. At high conductance, currents persist with little resistance and more of the work remains in the field. In both one-minute runs in Table~\ref{tab:main}, only about $1.8\%$ of the work removed from the orbit has become heat at contact. An energy estimate based on heat alone misses most of the braking during this approach.
+
+\clearpage
+\section{What changes when the rings are switched on?}\label{sec:ramp}
+The reference model starts with flux already threading the planet. To represent a source that first appears during the encounter, we also start from zero applied field and ramp the moment as $\alpha(s)=[1-\cos(\pi s/s_{\rm r})]/2$ up to $s_{\rm r}$, then hold it fixed. We replace $u\vv g'$ in the induction equation by $\alpha u\vv g'+\dot\alpha\vv g$ and multiply the force by $\alpha$. The right side of (\ref{eq:energy}) acquires the term
+\begin{equation}
+ -\gamma\int_0^s \dot\alpha\,\vv z^\mathrm T\vv g\,\dd s'.
+\end{equation}
+Here all quantities in the integrand are evaluated at $s'$. This term tracks the change to the reduced budget. A real driver also has to supply its own field energy.
+
+\begin{table}[ht!]\centering
+\caption{Delay in seconds at the fixed final moments from the one-minute column in Table~\ref{tab:main}. The ramp begins at the stated separation. All runs start at the local mutual escape speed.}
+\label{tab:ramp}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Start & Ramp duration & Centred dipole & Facing loop\\\midrule
+$4R$ & Already present, relaxed &60.00&60.00\\
+$4R$ &60 s&87.50&67.38\\
+$4R$ &600 s&81.19&66.36\\
+$2.2R$ &10 s&9.44&16.42\\
+$2.2R$ &60 s&5.44&9.86\\\bottomrule
+\end{tabular}
+\end{table}
+
+At $4R$ the switch-on induces currents that have largely persisted in the ocean when the gap closes. A late intervention gives little distance over which the force can act. At $2.2R$ only $116.71$ s remain under gravity alone. The passive bound in (\ref{eq:bound}) assumes fixed moment and zero initial current, so it cannot constrain the extra work of a driven ramp.
+
+\parthead{Initial speed.} Starting from rest at $4R$ lowers the centred one-minute threshold to $1201$ T. Starting at 1.5 times the local escape speed raises it to $3198$ T. With a relaxed field and a parabolic start at $2.2R$, the sampled trajectory just below the reversal threshold of $8711$ T gains only $55.35$ s. The scene supplies no measured initial orbit, so a single inferred field strength would be underdetermined.
+
+\parthead{What the loop demands.} For ten coincident turns carrying equal current $I$, $m=10\pi b^2 R^2 I$. At $b=1/2$, the minute-delay moment $4.59\times10^{29}$ A\,m$^2$ requires $1.44\times10^{15}$ A in each turn. At fixed current, increasing the radius increases the moment quadratically. Spinning a steady axisymmetric loop about its own axis leaves the applied flux unchanged.
+
+At contact, the applied field at the nearest target pole is $\Bp[(1-h)^2+b^2]^{-3/2}$. This gives $2.56$ kT for the loop and $2.25$ kT for the centred dipole. Their corresponding $B^2/(2\mu_0)$ scales are $2.61$ and $2.01$ TPa. These are local source-field scales. Computing the actual stress on the material would require the total field and a mechanical response model.
+
+\clearpage
+\section{Numerical checks}
+We integrate (\ref{eq:motion}) with an implicit Radau method in SciPy. For constant sources the relative tolerance is $2\times10^{-9}$ and the absolute tolerance is $2\times10^{-12}$, with a maximum step of $0.12\T$. We keep degrees 1 to 24 for the dipole and 1 to 64 for the loop. We use a bracketed scalar solve for each delay and for the transition between contact and reversal. At a transition we repeat both sides at relative field offsets of $2\times10^{-6}$ and tenfold tighter tolerances. The ramp calculation uses a separate backward differentiation solver. Maximum absolute energy residuals at solver nodes were below $10^{-9}\E$ in the fixed-source field scan and $2\times10^{-8}\E$ for the driven runs.
+
+\parthead{Small delays.} Subtracting two contact times loses the terrestrial signal in floating point. Put $v_f(x)=\sqrt{u_0^2+2/x-2/x_0}$ and let $s_c$ be the contact time. By (\ref{eq:energy}),
+\begin{equation}
+ \frac{\Delta t}{\T}=\int_0^{s_c}\left(1+\frac{u}{v_f}\right)\dd s
+ =2\gamma\int_0^{s_c}\frac{\U+\Q}{v_f(v_f-u)}\,\dd s .
+\end{equation}
+We integrate the last expression by 128-point Gauss--Legendre quadrature over the dense solution. With a perfect sheet, independent quadrature in $x$ using (\ref{eq:bound}) agrees to within $2\times10^{-8}$ relative error at both $50\,\mu$T and 2200 T. The explicit factor $\gamma$ explains the quadratic weak-field scaling. We also repeated both geometries at $50\,\mu$T and at their one-minute settings with the explicit DOP853 integrator, retaining 30 and 80 degrees respectively. The delays and Joule energies agreed with the Radau results to within $10^{-7}$ in relative terms.
+
+\begin{table}[ht!]\centering
+\caption{Contact delay in seconds as angular resolution increases. The last row repeats the production order at 100 times tighter tolerances and a quarter of the step cap.}
+\label{tab:convergence}\small
+\begin{tabular}{@{}rrrr@{}}\toprule
+$\ell_{\max}$ & Centred, 2000 T & $\ell_{\max}$ & Facing, 400 T\\\midrule
+1&18.610262&1&10.946634\\
+8&44.670546&8&98.293619\\
+16&44.681053&24&99.995997\\
+24&44.681053&64&99.996816\\
+36&44.681053&96&99.996816\\
+24 (tight)&44.681053&64 (tight)&99.996816\\\bottomrule
+\end{tabular}
+\end{table}
+
+\parthead{Radial structure.} We replace a volume conductor by midpoint sheets of conductance $\sigma\,\Delta r_{\rm physical}$. For a uniform sphere with angular frequency $\omega$ and time convention $e^{i\omega t}$, matching the regular spherical Bessel solution to the exterior gives the degree-one response relative to perfect shielding,
+\begin{equation}
+ 1-3/\kappa^2+3\cot(\kappa)/\kappa,\qquad \kappa^2=-i\mu_0\sigma\omega R^2 .
+\end{equation}
+At $|\kappa|^2=1,10,100$, doubling the discretization from 32 to 64 and then 128 sheets reduces the absolute complex error by factors within 1\% of four. The largest final error is $1.99\times10^{-4}$.
+
+Resolving the 3.7 km ocean with 16 sheets changes the centred 2000 T delay to $44.631$ s. Adding two idealized mantle zones split at 660 km depth, with 32 sheets each and conductivities of $0.01$ and $0.5$ S/m \cite{pinheiro}, gives $44.706$ s. Halving all three radial resolutions changes the latter by $0.00073$ s. These tests address radial discretization. Continents can interrupt currents in ways that no spherical refinement captures.
+
+\clearpage
+\section{Physical interpretation}
+For the centred one-minute run the source field alone, integrated outside its own planet in isolation, stores
+\begin{equation}
+ E_{\rm ext}=\frac{\pi \Bp^2 R^3}{3\mu_0}=1.09\times10^{33}\ {\rm J}.
+\end{equation}
+This is 4.85 times the gravitational binding energy $3GM^2/(5R)$ of a uniform sphere of the same mass and radius. For the loop the same expression gives only the dipolar part of its exterior energy, $2.72\times10^{31}$ J. Higher magnetic multipoles add positive integrated energy. The ideal wire has a divergent local self-energy. Computing a finite total requires a wire radius and an internal current distribution. These comparisons set the scale of the imposed source and do not imply that its energy is deposited in either planet.
+
+Our approximation of rigid spheres removes tidal distortion. At $x=2$, the companion's gravitational acceleration at the near surface exceeds that at the centre by $3GM/(4R^2)$. The fixed geometry is therefore a major idealization even before magnetic stresses enter. We also assume instantaneous mechanical coupling through the target. The upper sheet is allowed to overlap the nominal source surface in the final 110 km of closure. A plasma interaction and atmospheric contact would require separate dynamics.
+
+The calculations omit Hall currents and flows in the ocean. A real ionosphere has direction-dependent transport, and field-aligned currents can close elsewhere \cite{ridley,mittle}. Even spreading $1.79\times10^{30}$ J through a global water layer of mass $4\pi R^2(3700\,\mathrm{m})(1000\,\mathrm{kg/m^3})$ gives a specific energy scale of $9.5\times10^8$ J/kg. This comparison assigns all heat to that layer only to set a scale. The prescribed conductivities cannot be extrapolated through the heating in Table~\ref{tab:main}. This prevents a physical prediction of survival or a self-consistent collision time. A useful extension would solve for the failure of the conducting layer and its momentum transfer to the solid body during the approach.
+
+\parthead{Conclusion.} A planetary induction brake can delay or even reverse the first approach in a prescribed-field model. For the centred dipole, the perfect outer sheet gives a quantitative limit on what passive rearrangement of the conductors can accomplish. Bringing the current loop closer lowers the required magnetic moment, while the field at the target remains in the kilotesla range for a minute of delay. The outward magnetic force at contact already exceeds gravity by a factor of 4.74 in the centred one-minute run, yet the planets still meet at 7.58 km/s. A force comparison at one instant cannot determine the outcome. We do not follow subsequent encounters.
+
+\parthead{Reproducibility.} The accompanying code contains the coupled solver and the archived trajectories. The script \texttt{study.py} generates the main tables, \texttt{activation.py} runs the switch-on cases, and \texttt{checks.py} evaluates the independent bounds. The figures read the saved numerical output. All inputs are specified here or in the scripts. No timing or field measurement is inferred from footage.
+
+\clearpage
+\begin{thebibliography}{99}\raggedright
+\setlength{\itemsep}{6pt}
+\bibitem{pipe} Y. Levin, F. L. da Silveira and F. B. Rizzato (2006). Electromagnetic braking: A simple quantitative model. \emph{American Journal of Physics} \textbf{74}, 815. \doi{10.1119/1.2203645}.
+\bibitem{bk19} B. C. Bromley and S. J. Kenyon (2019). Ohmic heating of asteroids around magnetic stars. \emph{The Astrophysical Journal}. \doi{10.3847/1538-4357/ab12e9}.
+\bibitem{chyba} C. F. Chyba, K. P. Hand and P. J. Thomas (2021). Magnetic induction heating of planetary satellites: Analytical formulae and applications. \emph{Icarus} \textbf{360}, 114360. \doi{10.1016/j.icarus.2021.114360}.
+\bibitem{bk22} B. C. Bromley and S. J. Kenyon (2022). Magnetic interactions in orbital dynamics. \emph{The Astronomical Journal}. \doi{10.3847/1538-3881/ac9301}.
+\bibitem{jpl} NASA Jet Propulsion Laboratory, Solar System Dynamics. \href{https://ssd.jpl.nasa.gov/planets/phys_par.html}{Planetary physical parameters}. Earth mean radius and mass.
+\bibitem{tyler} R. H. Tyler, T. P. Boyer, T. Minami, M. M. Zweng and J. R. Reagan (2017). Electrical conductivity of the global ocean. \emph{Earth, Planets and Space} \textbf{69}, 156. \doi{10.1186/s40623-017-0739-7}.
+\bibitem{depth} NOAA National Ocean Service. \href{https://oceanservice.noaa.gov/facts/oceandepth.html}{How deep is the ocean?} Global mean depth.
+\bibitem{ridley} A. J. Ridley, T. I. Gombosi and D. L. DeZeeuw (2004). Ionospheric control of the magnetosphere: conductance. \emph{Annales Geophysicae} \textbf{22}, 567--584. \doi{10.5194/angeo-22-567-2004}.
+\bibitem{noaa} NOAA National Centers for Environmental Information. \href{https://www.ncei.noaa.gov/products/geomagnetism-frequently-asked-questions}{Geomagnetism frequently asked questions}. Surface intensity range.
+\bibitem{pozzo} M. Pozzo, C. Davies, D. Gubbins and D. Alf\`e (2013). Transport properties for liquid silicon-oxygen-iron mixtures at Earth's core conditions. \emph{Physical Review B} \textbf{87}, 014110. \doi{10.1103/PhysRevB.87.014110}.
+\bibitem{pinheiro} K. J. Pinheiro, A. Jackson and H. Amit (2015). On the applicability of Backus' mantle filter theory. \emph{Geophysical Journal International} \textbf{200}, 1336. \doi{10.1093/gji/ggu477}.
+\bibitem{mittle} A. Mittelholz (2026). A review of electromagnetic induction on planetary bodies. \emph{Surveys in Geophysics} \textbf{47}, 619--675. \doi{10.1007/s10712-025-09896-6}.
+\end{thebibliography}
+\end{document}
