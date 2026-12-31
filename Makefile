@@ -28,3 +28,9 @@ reproduce:
 	$(MAKE) figures
 	$(MAKE) paper
 	$(MAKE) source
+
+.PHONY: verify
+verify:
+	$(PYTHON) verification/limits.py
+	$(PYTHON) verification/recalculate.py
+	$(PYTHON) verification/report.py
