@@ -1,10 +1,10 @@
 # Ten Rings
 
-How much time could eddy currents buy before two Earths collide? Shang-Chi's Ten Rings in *Avengers: Doomsday* inspired the question. We chose the orbit and field geometry for this experiment.
-
 **[A sharp bound on magnetic braking by concentric conducting sheets](output/pdf/ten-rings.pdf)**
 
 Mayank Ratre and Pragyaan Gaur · Department of Physics, NIT Agartala · [LaTeX source](paper/ten-rings.tex)
+
+How much time could eddy currents buy before two Earths collide? Inspired by Shang-Chi's Ten Rings in *Avengers: Doomsday*, we model the rings as a magnetic source attached to one planet. We calculate how the currents induced in the other planet change the time to first contact.
 
 ## Main result
 
@@ -23,7 +23,7 @@ The loop radius is half an Earth radius. The dipole-equivalent strength measures
 
 For a steady, centred dipole approaching initially current-free concentric sheets, a perfect outer sheet maximises the outward force and the work removed during first approach. Even if the passive resistances vary with time, a dipole of 50 µT buys at most 25.6 femtoseconds when every conductor lies at or below 110 km altitude on the reference orbit. The delay bound requires the perfect sheet to keep a positive closing speed through contact. The theorem does not cover the offset loop or the switch-on experiment.
 
-## What the contributors can do in this model
+## How we model the scene
 
 - **Shang-Chi** sets the magnetic moment and geometry. Spinning a steady circular current about its own symmetry axis leaves the flux unchanged. The switch-on experiment varies the current in time.
 - **Magneto** changes the conductance of a sheet at 110 km altitude. At a centred field of 2,000 T, adding the 10 S sheet to the core and ocean gives another 0.028 s. Even a perfect sheet at that altitude limits the total delay to 50.40 s in this experiment.
@@ -47,7 +47,7 @@ The full run rewrites the tables and figures. It builds the paper under `output/
 
 `make verify` uses a separate implementation that works with physical sheet currents. It reads the archived settings and checks all 249 outcomes and 1,206 trajectory samples. It also checks the field thresholds and recomputes the perfect-sheet limits with 55-digit arithmetic. The [verification directory](verification) contains the scripts and the recorded comparisons.
 
-For a single run, execute the following Python from this directory. The field argument is in tesla. The signs of the returned velocities follow the separation coordinate, so an inward velocity is negative.
+The following example compares a centred dipole with a loop on the facing hemisphere. The field argument is in tesla. The signs of the returned velocities follow the separation coordinate, so an inward velocity is negative.
 
 ```python
 from rings.dynamics import simulate
