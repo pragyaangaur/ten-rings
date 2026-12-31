@@ -79,6 +79,7 @@ def fields():
         h = np.sqrt(.75) if b else 0.
         B,R,mu = float(row['field_T']),6371008.4,4*pi*1e-7
         moment = float(row['moment_Am2'])
+        assert abs(mu*moment/(2*pi*R**3*B)-1) < 1e-13
         if b:
             I = float(row['ten_turn_current_A'])
             assert np.isclose(moment,10*I*pi*(b*R)**2,rtol=1e-13)

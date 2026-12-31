@@ -34,3 +34,4 @@ verify:
 	$(PYTHON) verification/limits.py
 	$(PYTHON) verification/recalculate.py
 	$(PYTHON) verification/report.py
+	$(PYTHON) verification/brackets.py

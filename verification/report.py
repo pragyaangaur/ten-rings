@@ -23,6 +23,15 @@ def report():
             orig = originals[table][int(row['row'])-1]
             assert row['event'] == orig.get('event','')
             assert bool(row['delay_s']) == bool(orig.get('delay_s',''))
+            if table == 'thresholds' and orig['target'] in ('1s', '60s'):
+                target = float(orig['target'][:-1])
+                assert abs(float(row['delay_s'])-target) < 1e-6
+                if target == 60 and orig['case'] in ('centred', 'facing'):
+                    scale = next(r for r in read('scales') if r['case'] == orig['case'])
+                    assert orig['field_T'] == scale['field_T']
+                    heat = float(row['heat_J'])
+                    ratio = heat/(heat+float(row['stored_J']))
+                    assert abs(ratio-float(scale['heat_over_work'])) < 1e-9
         for q in quantities:
             nums = []
             for row in subset:
