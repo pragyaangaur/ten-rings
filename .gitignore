@@ -1,0 +1,13 @@
+AGENTS.md
+HANDOFF.md
+.DS_Store
+.venv/
+__pycache__/
+*.py[co]
+.pytest_cache/
+.mpl*/
+*.aux
+*.log
+*.out
+*.synctex.gz
+tmp/
