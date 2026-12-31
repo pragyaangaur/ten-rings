@@ -1,3 +1,68 @@
 # Ten Rings
 
-How much can eddy currents delay contact between two Earths? This project tests a magnetic braking hypothesis inspired by Shang-Chi's Ten Rings. It treats the field strength as a free parameter.
+How much time could eddy currents buy before two Earths collide? This study takes a suggestion about Shang-Chi's Ten Rings in *Avengers: Doomsday* and tests it as a classical mechanics problem. We choose the orbit and field geometry for this experiment.
+
+[Read the paper](output/pdf/ten-rings.pdf) or inspect the [LaTeX source](paper/ten-rings.tex). Both describe the model and its assumptions.
+
+## Main result
+
+Two rigid spheres start four Earth radii apart, centre to centre, at their mutual escape speed. Gravity alone brings them into contact in 1,388.50 seconds. The rings maintain a prescribed current and transfer the entire reaction force to one planet. A global ocean and an upper conducting sheet respond on the other planet, along with a perfectly conducting boundary at the core.
+
+| Measurement | Centred dipole | Loop on the facing hemisphere |
+| --- | ---: | ---: |
+| Delay for a moment equivalent to a 50 µT dipole | 23.3 fs | 801 fs |
+| Dipole-equivalent strength for 1 s of delay | 327 T | 55.7 T |
+| Dipole-equivalent strength for 60 s of delay | 2,246 T | 355 T |
+| Applied field at the near pole at contact for 60 s of delay | 2,246 T | 2,561 T |
+| Speed at contact for 60 s of delay | 7.58 km/s | 5.62 km/s |
+| Dipole-equivalent strength at the onset of reversal | 3,056 T | 411 T |
+
+The loop radius is half an Earth radius. The dipole-equivalent strength measures the total magnetic moment of the source. For the loop the field near the facing pole is much larger. Making ten turns carry equal currents would require about 1.44 quadrillion amperes per turn to gain one minute.
+
+For a steady, centred dipole with initially relaxed spherical layers, the paper shows that a perfect outer sheet bounds the work removed during first approach. This gives a limit of 25.6 femtoseconds at 50 µT if all conductors lie within 110 km of the surface or deeper. The bound does not cover active field changes or arbitrary geometries.
+
+## What the contributors can do in this model
+
+- **Shang-Chi** sets the magnetic moment and geometry. Spinning a steady circular current about its own symmetry axis leaves the flux unchanged. The switch-on experiment varies the current in time.
+- **Magneto** changes the conductance of a sheet at 110 km altitude. At a centred field of 2,000 T, adding the 10 S sheet to the core and ocean gives another 0.028 s. Even a perfect sheet at that altitude limits the total delay to 50.40 s in this experiment.
+- **Namor** supplies a continuous seawater path in the model. The global ocean by itself gives a delay of 44.65 s at 2,000 T and screens the interior. Real ocean basins have boundaries and a vortex would require a fluid calculation.
+
+These fields imply extreme stresses. The calculation holds the conductivities and shapes fixed and stops at first contact or the first reversal. A reversal says nothing about whether another encounter follows. A plasma simulation and a model of planetary failure would be needed to predict the subsequent evolution.
+
+## Reproduce the calculation
+
+The saved numerical output is in [results](results). The original run used CPython 3.14.6 with the versions in [requirements.txt](requirements.txt), plus Tectonic 0.17.0 for LaTeX. The simulations run on a CPU. The tests use the archived tables and also rerun selected cases with a second integrator.
+
+```sh
+python3.14 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+make test
+make reproduce
+```
+
+The full run rewrites the tables and figures. It builds the paper under `output/pdf` and packs the TeX file and vector figures into `output/ten-rings-source.tar.gz`. The bibliography is embedded. On a system with a populated Tectonic cache, `make paper TECTONIC_FLAGS=-C` compiles offline. The separate targets `make data` and `make figures` work without TeX.
+
+For a single run, execute the following Python from this directory. The field argument is in tesla. The signs of the returned velocities follow the separation coordinate, so an inward velocity is negative.
+
+```python
+from rings.dynamics import simulate
+from rings.induction import LOOP
+
+print(simulate(2000).summary())
+print(simulate(355.182254, source=LOOP, degree=64).summary())
+```
+
+## Guide to the archived runs
+
+| File | Contents |
+| --- | --- |
+| [thresholds.csv](results/thresholds.csv) | Each 1 s or 60 s row is a solved target. The rows marked below and above bracket a reversal. The late start omits 60 s because the last sampled contact falls short. |
+| [fields.csv](results/fields.csv) and [tracks.csv](results/tracks.csv) | The field scan has 64 endpoints. Six trajectories have 201 samples each. |
+| [layers.csv](results/layers.csv) and [conductance.csv](results/conductance.csv) | These runs remove layers and sweep the conductance of one sheet while fixing the other parameters. |
+| [activation.csv](results/activation.csv) | Eight runs turn on the source with a half-cosine ramp at the moment required for one minute in the steady case. |
+| [convergence.csv](results/convergence.csv) and [radial.csv](results/radial.csv) | These tables test numerical error and the representation of the ocean and mantle. |
+| [bounds.csv](results/bounds.csv) and [scales.csv](results/scales.csv) | These give the analytic limits and the source requirements. |
+
+`time_s` is elapsed time to the terminal event. A blank `delay_s` means that the bodies turned before contact. The code integrates the small delay directly using the energy identity because subtracting elapsed times loses the weak-field signal. Energies are in joules except for residuals ending in `_E`, which are relative to the scale GM²/R. The full equations and parameter choices appear in the paper.
+
+The source model and current modes are in [induction.py](rings/induction.py). The event solver is in [dynamics.py](rings/dynamics.py). The scripts [study.py](study.py) and [activation.py](activation.py) define the experiment grid and ramp protocol. [checks.py](checks.py) evaluates the analytic limits, and [figures.py](figures.py) generates the figures.
