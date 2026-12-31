@@ -103,3 +103,16 @@ def test_volume_discretization(induction_number):
         errors.append(abs(resp-exact))
     assert errors[-1] < .0002
     assert np.allclose(np.array(errors[:-1])/errors[1:], 4, rtol=.01)
+
+
+def test_driven_perfect_conductor():
+    from activation import switched
+    from rings.induction import DIPOLE
+
+    result = switched(1200, 4, 60, DIPOLE, 24, (IDEAL,))
+    # Zero flux is conserved following activation from an unmagnetized state.
+    assert result["stored_J"] == pytest.approx(
+        np.pi/27 * 1200**2 * R**3/MU0, rel=2e-6)
+    assert result["heat_J"] == 0.
+    assert result["drive_term_J"] > 0.
+    assert result["max_abs_residual_E"] < 1e-6
