@@ -1,8 +1,10 @@
 # Ten Rings
 
-How much time could eddy currents buy before two Earths collide? This study takes a suggestion about Shang-Chi's Ten Rings in *Avengers: Doomsday* and tests it as a classical mechanics problem. We choose the orbit and field geometry for this experiment.
+How much time could eddy currents buy before two Earths collide? Shang-Chi's Ten Rings in *Avengers: Doomsday* inspired the question. We chose the orbit and field geometry for this experiment.
 
-[Read the paper](output/pdf/ten-rings.pdf) or inspect the [LaTeX source](paper/ten-rings.tex). Both describe the model and its assumptions.
+**[A sharp bound on magnetic braking by concentric conducting sheets](output/pdf/ten-rings.pdf)**
+
+Mayank Ratre and Pragyaan Gaur · Department of Physics, NIT Agartala · [LaTeX source](paper/ten-rings.tex)
 
 ## Main result
 
@@ -19,7 +21,7 @@ Two rigid spheres start four Earth radii apart, centre to centre, at their mutua
 
 The loop radius is half an Earth radius. The dipole-equivalent strength measures the total magnetic moment of the source. For the loop the field near the facing pole is much larger. Making ten turns carry equal currents would require about 1.44 quadrillion amperes per turn to gain one minute.
 
-For a steady, centred dipole with initially relaxed spherical layers, the paper shows that a perfect outer sheet bounds the work removed during first approach. This gives a limit of 25.6 femtoseconds at 50 µT if all conductors lie within 110 km of the surface or deeper. The bound does not cover active field changes or arbitrary geometries.
+For a steady, centred dipole approaching initially current-free concentric sheets, a perfect outer sheet maximises the outward force and the work removed during first approach. Even if the passive resistances vary with time, a dipole of 50 µT buys at most 25.6 femtoseconds when every conductor lies at or below 110 km altitude on the reference orbit. The delay bound requires the perfect sheet to keep a positive closing speed through contact. The theorem does not cover the offset loop or the switch-on experiment.
 
 ## What the contributors can do in this model
 
@@ -38,9 +40,12 @@ python3.14 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 make test
 make reproduce
+make verify
 ```
 
 The full run rewrites the tables and figures. It builds the paper under `output/pdf` and packs the TeX file and vector figures into `output/ten-rings-source.tar.gz`. The bibliography is embedded. On a system with a populated Tectonic cache, `make paper TECTONIC_FLAGS=-C` compiles offline. The separate targets `make data` and `make figures` work without TeX.
+
+`make verify` uses a separate implementation that works with physical sheet currents. It reads the archived settings and checks all 249 outcomes and 1,206 trajectory samples. It also checks the field thresholds and recomputes the perfect-sheet limits with 55-digit arithmetic. The [verification directory](verification) contains the scripts and the recorded comparisons.
 
 For a single run, execute the following Python from this directory. The field argument is in tesla. The signs of the returned velocities follow the separation coordinate, so an inward velocity is negative.
 
