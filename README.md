@@ -2,7 +2,7 @@
 
 **[A sharp bound on magnetic braking by concentric conducting sheets](output/pdf/ten-rings.pdf)**
 
-Mayank Ratre and Pragyaan Gaur · Department of Physics, NIT Agartala · [LaTeX source](paper/ten-rings.tex)
+[Mayank Ratre](https://github.com/Mayank300) and [Pragyaan Gaur](https://github.com/pragyaangaur) · Department of Physics, NIT Agartala · [LaTeX source](paper/ten-rings.tex)
 
 How much time could eddy currents buy before two Earths collide? Inspired by Shang-Chi's Ten Rings in *Avengers: Doomsday*, we model the rings as a magnetic source attached to one planet. We calculate how the currents induced in the other planet change the time to first contact.
 
